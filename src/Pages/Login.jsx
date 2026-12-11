@@ -47,7 +47,7 @@ function Login() {
 
       // Redirect
       navigate("/dashboard");
-    } catch (err) {
+    } catch {
       setError("Wrong credentials");
     } finally {
       setLoading(false);

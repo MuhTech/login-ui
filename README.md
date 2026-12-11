@@ -1,16 +1,69 @@
-# React + Vite
+# Login UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React 19 + Vite authentication-flow prototype with two routes:
 
-Currently, two official plugins are available:
+- `/`: login form with basic client-side email/required-field validation.
+- `/dashboard`: demo dashboard route guarded by the presence of a token in browser local storage.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Current status
 
-## React Compiler
+This repository is a **frontend demonstration**, not a production authentication system. The login page currently sends credentials to the public Reqres demo API and stores the returned token in `localStorage`. The dashboard checks only whether a token exists. This does not provide server-side session validation, authorization, secure cookie handling, refresh-token rotation, or protection against token theft.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Do not use real customer credentials or deploy this flow as production authentication. Before production use, integrate a trusted backend or identity provider, validate sessions server-side, use secure HttpOnly cookies where appropriate, add CSRF protections, rate limiting, account recovery, and security tests.
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 19
+- Vite 8
+- React Router 7
+- Axios
+- ESLint 10
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+
+## Local development
+
+```bash
+npm ci
+npm run dev
+```
+
+Vite prints the local development URL in the terminal.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+GitHub Actions runs lint and production build on pull requests and pushes to `master`.
+
+## Project structure
+
+```text
+src/
+  Pages/
+    Login.jsx
+    Dashboard.jsx
+  App.jsx
+  main.jsx
+  index.css
+public/
+```
+
+## Environment and secrets
+
+No environment variables are currently required. If an API endpoint is introduced, document its public client-side variable in an example file. Never put private API keys, signing secrets, database credentials, or service-role keys in Vite `VITE_*` variables because those values are bundled for browser access.
+
+## Contribution
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and pull-request workflow. Security reports should follow [SECURITY.md](SECURITY.md).
+
+## License
+
+No license file is currently present. Unless a license is added, reuse and redistribution permissions are not granted by default.
